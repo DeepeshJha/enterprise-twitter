@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Company {
+  id String @id @default(uuid())
+  name String
+  departments Department[]
+  users User[]
+  tweets Tweet[]
+}
+
+model Department {
+  id String @id @default(uuid())
+  name String
+
+  companyId String
+  company Company @relation(fields: [companyId], references: [id])
+
+  parentId String?
+  parent Department? @relation("DepartmentToDepartment", fields: [parentId], references: [id])
+  children Department[] @relation("DepartmentToDepartment")
+  
+  users User[]
+  tweetDepartments TweetDepartment[]
+  userDepartments UserDepartment[]
+}
+
+model User {
+  id String @id @default(uuid())
+  name String
+
+  companyId String
+  company Company @relation(fields: [companyId], references: [id])
+
+  departmentId String?
+  department Department? @relation(fields: [departmentId], references: [id])
+
+  tweets Tweet[]
+  userDepartments UserDepartment[]
+}
+
+model UserDepartment {
+
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  
+  departmentId String
+  department Department @relation(fields: [departmentId], references: [id])
+
+  @@id([userId, departmentId])
+}
+
+enum Visibility {
+  COMPANY
+  DEPARTMENTS
+  DEPARTMENTS_AND_SUBDEPARTMENTS
+}
+
+model Tweet {
+  id String @id @default(uuid())
+  createdAt  DateTime   @default(now()) 
+  content String
+  visibility Visibility
+  
+  authorId String
+  author User @relation(fields: [authorId], references: [id])
+
+  companyId String
+  company Company @relation(fields: [companyId], references: [id])
+
+  tweetDepartments TweetDepartment[]
+}
+
+model TweetDepartment {
+  tweetId String
+  departmentId String
+
+  tweet Tweet @relation(fields: [tweetId], references: [id])
+  department Department @relation(fields: [departmentId], references: [id])
+
+  @@id([tweetId, departmentId])
+}

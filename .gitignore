@@ -1,0 +1,30 @@
+# Dependencies
+/node_modules
+
+# Build output
+/dist
+/coverage
+/.nyc_output
+
+# Environment files
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local temp files
+.temp
+.tmp
+
+# Local SQLite database
+/dev.db
+/dev.db-journal
+/dev.db-*
+
+# Leftover generated client from the earlier Prisma setup
+/generated/
